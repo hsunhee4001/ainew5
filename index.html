@@ -1,0 +1,179 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>하모니아 뉴스 복원 프로젝트</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/html2canvas/1.4.1/html2canvas.min.js"></script>
+    <style>
+        @import url('https://fonts.googleapis.com/css2?family=Pretendard:wght@400;600;700&display=swap');
+        body { font-family: 'Pretendard', sans-serif; background-color: #f8fafc; }
+        .step-card { display: none; }
+        .step-card.active { display: block; }
+    </style>
+</head>
+<body class="min-h-screen p-4 md:p-8">
+
+    <div class="max-w-2xl mx-auto bg-white rounded-3xl shadow-xl p-6 md:p-10 border border-slate-100">
+        <header class="text-center mb-8">
+            <h1 class="text-2xl md:text-3xl font-bold text-indigo-600 mb-2">하모니아 뉴스 복원</h1>
+            <p class="text-slate-500">우리 팀의 평화로운 뉴스 만들기 프로젝트</p>
+        </header>
+
+        <!-- 단계 표시 -->
+        <div class="flex justify-between mb-8 text-xs md:text-sm font-semibold text-slate-400">
+            <span id="tab-1" class="text-indigo-600">1. 팀 결성</span>
+            <span id="tab-2">2. 주제 선정</span>
+            <span id="tab-3">3. 결과 확인</span>
+        </div>
+
+        <!-- 1단계: 팀 결성 -->
+        <div id="step-1" class="step-card active space-y-6">
+            <div class="space-y-4">
+                <div class="flex items-center gap-2 text-indigo-900 font-bold text-lg border-b pb-2">
+                    <span>🔁</span> 복원팀 결성 <span class="text-xs text-slate-400 font-normal">복원팀은 각자 맡은 일을 하며 함께 뉴스를 완성해요.</span>
+                </div>
+                
+                <div class="flex items-center gap-2 text-emerald-600 font-semibold"><span>✅</span> 팀 이름:</div>
+                <input type="text" id="teamName" placeholder="우리 팀 이름을 입력하세요" class="w-full p-3 border rounded-xl">
+            </div>
+
+            <div class="space-y-4">
+                <div class="flex items-center gap-2 text-indigo-900 font-bold text-lg border-b pb-2">
+                    <span>🔁</span> 역할 정하기
+                </div>
+                <div class="space-y-3">
+                    <div class="flex items-center gap-2 text-emerald-600 font-semibold"><span>✅</span> 코코(앵커/발표):</div>
+                    <input type="text" id="role1" placeholder="이름" class="w-full p-3 border rounded-xl">
+                    
+                    <div class="flex items-center gap-2 text-emerald-600 font-semibold"><span>✅</span> 픽셀(점검/분석):</div>
+                    <input type="text" id="role2" placeholder="이름" class="w-full p-3 border rounded-xl">
+                    
+                    <div class="flex items-center gap-2 text-emerald-600 font-semibold"><span>✅</span> 하니(포용 표현):</div>
+                    <input type="text" id="role3" placeholder="이름" class="w-full p-3 border rounded-xl">
+                    
+                    <div class="flex items-center gap-2 text-emerald-600 font-semibold"><span>✅</span> 모아(장면디자인/기록):</div>
+                    <input type="text" id="role4" placeholder="이름" class="w-full p-3 border rounded-xl">
+                </div>
+            </div>
+            
+            <button onclick="nextStep(2)" class="w-full bg-indigo-600 text-white py-4 rounded-xl font-bold hover:bg-indigo-700 transition">다음 단계</button>
+        </div>
+
+        <!-- 2단계: 주제 -->
+        <div id="step-2" class="step-card space-y-4">
+            <label class="block text-sm font-semibold text-slate-700 mb-2">복원하고 싶은 주제를 하나만 선택하세요:</label>
+            <div id="topicList" class="grid grid-cols-1 md:grid-cols-2 gap-2 mb-4">
+                <label class="flex items-center p-3 border rounded-xl cursor-pointer hover:bg-indigo-50"><input type="radio" name="topic" value="친구 관계" class="mr-2"> 친구 관계</label>
+                <label class="flex items-center p-3 border rounded-xl cursor-pointer hover:bg-indigo-50"><input type="radio" name="topic" value="학교 폭력 예방" class="mr-2"> 학교 폭력 예방</label>
+                <label class="flex items-center p-3 border rounded-xl cursor-pointer hover:bg-indigo-50"><input type="radio" name="topic" value="장애 이해" class="mr-2"> 장애 이해</label>
+                <label class="flex items-center p-3 border rounded-xl cursor-pointer hover:bg-indigo-50"><input type="radio" name="topic" value="다문화" class="mr-2"> 다문화</label>
+                <label class="flex items-center p-3 border rounded-xl cursor-pointer hover:bg-indigo-50"><input type="radio" name="topic" value="온라인(SNS, 카톡 등)" class="mr-2"> 온라인(SNS, 카톡 등)</label>
+                <label class="flex items-center p-3 border rounded-xl cursor-pointer hover:bg-indigo-50"><input type="radio" name="topic" value="느리거나 실수한 친구를 대하는 말" class="mr-2"> 느리거나 실수한 친구를 대하는 말</label>
+                <label class="flex items-center p-3 border rounded-xl cursor-pointer hover:bg-indigo-50"><input type="radio" name="topic" value="다른 생각을 가진 친구를 존중하는 말" class="mr-2"> 다른 생각을 가진 친구를 존중하는 말</label>
+                <label class="flex items-center p-3 border rounded-xl cursor-pointer hover:bg-indigo-50"><input type="radio" name="topic" value="직접 정한 주제" class="mr-2"> 팀이 직접 정한 주제</label>
+            </div>
+            
+            <div class="border-t pt-4 space-y-3">
+                <div class="flex items-center gap-2 text-emerald-600 font-semibold"><span>✅</span> 주제:</div>
+                <input type="text" id="topicCustom" placeholder="주제를 직접 입력하거나 선택해주세요" class="w-full p-3 border rounded-xl">
+                
+                <div class="flex items-center gap-2 text-emerald-600 font-semibold"><span>✅</span> 상처가 되는 말:</div>
+                <textarea id="msgBad" placeholder="상처가 되었던 말을 입력하세요" class="w-full p-3 border rounded-xl"></textarea>
+                
+                <div class="flex items-center gap-2 text-emerald-600 font-semibold"><span>✅</span> 포용의 말:</div>
+                <textarea id="msgGood" placeholder="치유를 위한 포용의 말을 입력하세요" class="w-full p-3 border rounded-xl"></textarea>
+                
+                <div class="flex items-center gap-2 text-emerald-600 font-semibold"><span>✅</span> 한 줄 메시지:</div>
+                <input type="text" id="finalMsg" placeholder="우리 팀의 다짐을 적어주세요" class="w-full p-3 border rounded-xl">
+            </div>
+
+            <div class="flex gap-2 mt-4">
+                <button onclick="nextStep(1)" class="flex-1 bg-slate-200 py-4 rounded-xl font-bold">이전</button>
+                <button onclick="nextStep(3)" class="flex-2 bg-indigo-600 text-white py-4 rounded-xl font-bold hover:bg-indigo-700 transition">완성하기</button>
+            </div>
+        </div>
+
+        <!-- 3단계: 결과 -->
+        <div id="step-3" class="step-card space-y-4">
+            <div id="reportArea" class="bg-indigo-50 p-6 rounded-2xl border-2 border-indigo-100">
+                <h2 class="text-xl font-bold text-indigo-800 mb-4">🕊️ 하모니아 보고서</h2>
+                <div id="reportContent" class="text-sm space-y-2 text-indigo-900 leading-relaxed"></div>
+            </div>
+            <div class="grid grid-cols-2 gap-2">
+                <button onclick="copyText()" class="bg-slate-700 text-white py-3 rounded-xl font-bold hover:bg-slate-800">텍스트 복사</button>
+                <button onclick="saveImage()" class="bg-emerald-600 text-white py-3 rounded-xl font-bold hover:bg-emerald-700">이미지 저장</button>
+            </div>
+            <button onclick="nextStep(1)" class="w-full text-slate-400 text-sm hover:text-slate-600">다시 만들기</button>
+        </div>
+    </div>
+
+    <script>
+        function updateTabs(step) {
+            for(let i = 1; i <= 3; i++) {
+                const tab = document.getElementById('tab-' + i);
+                tab.style.color = (i === step) ? '#4f46e5' : '#94a3b8';
+            }
+        }
+
+        function nextStep(step) {
+            document.querySelectorAll('.step-card').forEach(c => c.classList.remove('active'));
+            document.getElementById('step-' + step).classList.add('active');
+            updateTabs(step);
+            
+            if(step === 3) {
+                const rolesData = [
+                    { name: '코코(앵커/발표)', val: document.getElementById('role1').value },
+                    { name: '픽셀(점검/분석)', val: document.getElementById('role2').value },
+                    { name: '하니(포용 표현)', val: document.getElementById('role3').value },
+                    { name: '모아(장면디자인/기록)', val: document.getElementById('role4').value }
+                ];
+                
+                const data = {
+                    team: document.getElementById('teamName').value,
+                    topic: document.getElementById('topicCustom').value,
+                    roles: rolesData.filter(r => r.val.trim() !== ""),
+                    bad: document.getElementById('msgBad').value,
+                    good: document.getElementById('msgGood').value,
+                    final: document.getElementById('finalMsg').value
+                };
+                
+                document.getElementById('reportContent').innerHTML = `
+                    <p><b>팀명:</b> ${data.team}</p>
+                    <p><b>주제:</b> ${data.topic}</p>
+                    <div><b>역할:</b><ul class="list-disc ml-5 mt-1">${data.roles.map(r => `<li>${r.name}: ${r.val}</li>`).join('')}</ul></div>
+                    <p><b>상처가 되는 말:</b> ${data.bad}</p>
+                    <p><b>포용의 말:</b> ${data.good}</p>
+                    <p><b>한 줄 메시지:</b> "${data.final}"</p>
+                `;
+            }
+        }
+
+        document.querySelectorAll('input[name="topic"]').forEach(radio => {
+            radio.addEventListener('change', (e) => {
+                if(e.target.value !== '직접 정한 주제') {
+                    document.getElementById('topicCustom').value = e.target.value;
+                } else {
+                    document.getElementById('topicCustom').value = '';
+                    document.getElementById('topicCustom').focus();
+                }
+            });
+        });
+
+        function copyText() {
+            const text = document.getElementById('reportContent').innerText;
+            navigator.clipboard.writeText(text).then(() => alert("텍스트가 복사되었습니다!"));
+        }
+
+        function saveImage() {
+            html2canvas(document.getElementById('reportArea')).then(canvas => {
+                const link = document.createElement('a');
+                link.download = '하모니아보고서.png';
+                link.href = canvas.toDataURL('image/png');
+                link.click();
+            });
+        }
+    </script>
+</body>
+</html>
